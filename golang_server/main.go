@@ -48,13 +48,6 @@ func main() {
 
 	//router.Use(cors.New(config))
 	router.Use(swagpost.CORSMiddleware())
-	router.GET("/getallusers", cruds.GetUserList)
-	router.POST("/updateuser", cruds.Updateuser)
-	router.POST("/assigndiets", dietassign.AssignDiet)
-	router.POST("/create-sample-diet", dietassign.CreateSampleDiet)
-	router.POST("/getfoods", dietassign.SendAllFoods)
-	router.POST("/search-user", cruds.UserSearch)
-	router.POST("/service-availablity", serviceavailability.ServiceAvailableOnLocation)
 	router.POST("/proxy", swagpost.ProxyHandler)
 
 	router.Run("localhost:8080")
