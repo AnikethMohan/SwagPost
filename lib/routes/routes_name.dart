@@ -1,6 +1,6 @@
 class RoutesName {
-  static final String requestCreate = '/request/create';
+  static const String requestCreate = '/request/create';
 
   ////////[Home_screen]////////
-  static final String workSpaceHome = '/workspace-home';
+  static const String workSpaceHome = '/workspace-home';
 }

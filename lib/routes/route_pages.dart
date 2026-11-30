@@ -27,7 +27,7 @@ class AppPages {
       GetPage(
         name: RoutesName.requestCreate,
         binding: RequestCreateBindings(),
-        page: () => DeviceViewSwitcher(
+        page: () => const DeviceViewSwitcher(
             mobileView: CreateRequest(), desktopView: CreateRequest()),
       )
     ];
