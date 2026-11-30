@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_code_editor/flutter_code_editor.dart';
 import 'package:get/get.dart';
@@ -65,15 +64,15 @@ class _BodyState extends State<Body> {
         children: [
           Flexible(
             child: Container(
-              margin: EdgeInsets.symmetric(horizontal: 10),
+              margin: const EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(
                   border: Border.all(color: Constants.borderColorGrey)),
               child: CodeField(
                 lineNumberBuilder: (p0, p1) {
                   if (p0 == _errorLine) {
-                    return TextSpan(text: 'Error');
+                    return const TextSpan(text: 'Error');
                   }
-                  return TextSpan();
+                  return const TextSpan();
                 },
                 controller: _sc.bodyController,
                 minLines: 10,
