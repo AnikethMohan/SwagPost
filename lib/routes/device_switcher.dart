@@ -4,8 +4,7 @@ class DeviceViewSwitcher extends StatefulWidget {
   final Widget mobileView;
   final Widget desktopView;
   const DeviceViewSwitcher(
-      {Key? key, required this.mobileView, required this.desktopView})
-      : super(key: key);
+      {super.key, required this.mobileView, required this.desktopView});
 
   @override
   State<DeviceViewSwitcher> createState() => _DeviceViewSwitcherState();
