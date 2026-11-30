@@ -79,12 +79,12 @@ class _CreateRequestState extends State<CreateRequest> {
                     padding: const EdgeInsets.all(5),
                     child: Row(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.save_outlined,
                           color: Colors.white,
                         ),
                         kHSpaceS,
-                        Text(
+                        const Text(
                           'Save',
                           style: TextStyle(color: Colors.white),
                         )
@@ -177,7 +177,7 @@ class ApiTextField extends StatefulWidget {
 class _ApiTextFieldState extends State<ApiTextField> {
   bool _clickedMethodtype = false;
   bool _clickedApiTextField = false;
-  Color _labelColor = Color(0xff87d79d);
+  Color _labelColor = const Color(0xff87d79d);
   final formKey = GlobalKey<FormState>();
 
   final _sc = Get.find<RequestCreateController>();
@@ -333,7 +333,7 @@ class _ApiTextFieldState extends State<ApiTextField> {
                           decoration: const InputDecoration(
                               errorStyle: TextStyle(height: 0),
                               focusedBorder: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.only(
+                                  borderRadius: BorderRadius.only(
                                       topRight: Radius.circular(5),
                                       bottomRight: Radius.circular(5)),
                                   borderSide: BorderSide(
