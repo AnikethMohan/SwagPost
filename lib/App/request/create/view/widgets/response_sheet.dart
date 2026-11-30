@@ -26,17 +26,9 @@ class _ResponseSheetState extends State<ResponseSheet> {
   final _sc = Get.find<RequestCreateController>();
 
   indentJson(var json) {
-    JsonEncoder encoder = new JsonEncoder.withIndent('  ');
+    const JsonEncoder encoder = JsonEncoder.withIndent('  ');
     String prettyprint = encoder.convert(json);
     return prettyprint;
-  }
-
-  _addNewLinesAfterKeys(String jsonString) {
-    // Use a regular expression to find all key-value pairs and add new lines after each one
-    final regex = RegExp(r'("\w+":)');
-    return jsonString.replaceAllMapped(regex, (match) {
-      return '${match.group(0)}\n'.toString(); // Add a new line after the key
-    });
   }
 
   @override
@@ -135,7 +127,7 @@ class _ResponseSheetState extends State<ResponseSheet> {
               ] else ...[
                 Text(
                   '${_sc.apiResponse.value?.data}',
-                  style: TextStyle(color: Colors.white),
+                  style: const TextStyle(color: Colors.white),
                 )
               ]
             ],
@@ -159,7 +151,7 @@ class _ResponseSheetState extends State<ResponseSheet> {
                   children: [
                     SvgPicture.network(
                         'https://postman.com/_aether-assets/illustrations/dark/illustration-hit-send.svg'),
-                    Text(
+                    const Text(
                       'Click Send to get a response',
                       style: TextStyle(color: Constants.borderColorGrey),
                     )
