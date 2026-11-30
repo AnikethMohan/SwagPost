@@ -5,11 +5,7 @@ import (
 
 	_ "github.com/lib/pq"
 
-	dietassign "example/web-service-gin/diet_assign"
-	serviceavailability "example/web-service-gin/service_availability"
 	swagpost "example/web-service-gin/swagPost"
-
-	"example/web-service-gin/cruds"
 
 	"github.com/gin-gonic/gin"
 )
