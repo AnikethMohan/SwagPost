@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/route_manager.dart';
@@ -47,15 +46,17 @@ class MyApp extends StatelessWidget {
       smartManagement: SmartManagement.keepFactory,
       getPages: AppPages.getPages(),
       theme: ThemeData(
-        inputDecorationTheme: InputDecorationTheme(),
+        inputDecorationTheme: const InputDecorationTheme(),
         scaffoldBackgroundColor: Constants.scaffoldBackground,
         primaryColor: Colors.white,
-        textSelectionTheme: TextSelectionThemeData(cursorColor: Colors.white),
-        textTheme: TextTheme(
+        textSelectionTheme:
+            const TextSelectionThemeData(cursorColor: Colors.white),
+        textTheme: const TextTheme(
           displayLarge: TextStyle(color: Colors.white),
         ),
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
-        appBarTheme: AppBarTheme(backgroundColor: Constants.scaffoldBackground),
+        appBarTheme:
+            const AppBarTheme(backgroundColor: Constants.scaffoldBackground),
         useMaterial3: true,
       ),
       builder: FlutterSmartDialog.init(
