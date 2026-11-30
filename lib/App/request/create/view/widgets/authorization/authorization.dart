@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:swag_post/App/request/create/controllers/request_controller.dart';
@@ -29,7 +28,7 @@ class _RequestAuthState extends State<RequestAuth> {
     BearToken()
   ];
 
-  PageController _pageController = PageController();
+  final PageController _pageController = PageController();
   final _sc = Get.find<RequestCreateController>();
   @override
   Widget build(BuildContext context) {
@@ -51,11 +50,11 @@ class _RequestAuthState extends State<RequestAuth> {
               ),
               Container(
                 width: Get.width * 0.3,
-                padding: EdgeInsets.only(left: 10, top: 10),
+                padding: const EdgeInsets.only(left: 10, top: 10),
                 child: DropdownMenu(
                     controller: authTypeController,
                     inputDecorationTheme: InputDecorationTheme(
-                        border: MaterialStateOutlineInputBorder.resolveWith(
+                        border: WidgetStateInputBorder.resolveWith(
                       (states) {
                         if (states.contains(WidgetState.focused)) {
                           return const OutlineInputBorder(
@@ -118,7 +117,7 @@ class _RequestAuthState extends State<RequestAuth> {
           ),
           Flexible(
             child: PageView.builder(
-              physics: NeverScrollableScrollPhysics(),
+              physics: const NeverScrollableScrollPhysics(),
               pageSnapping: false,
               itemCount: authTypeWidget.length,
               controller: _pageController,
