@@ -127,9 +127,6 @@ func ProxyHandler(c *gin.Context) {
 
 	// Read the response body
 	bodyBytes, err := io.ReadAll(resp.Body)
-	bodyString := string(bodyBytes)
-	fmt.Print(bodyString)
-
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to read response"})
 		return
@@ -146,8 +143,9 @@ func ProxyHandler(c *gin.Context) {
 	c.Status(resp.StatusCode)
 
 	// Write the body exactly as received
-
-	c.Writer.Write(bodyBytes)
+	if _, err := c.Writer.Write(bodyBytes); err != nil {
+		fmt.Printf("failed to write proxy response: %v\n", err)
+	}
 }
 
 func isJSON(contentType string) bool {
