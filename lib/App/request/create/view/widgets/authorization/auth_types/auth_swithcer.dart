@@ -14,7 +14,7 @@ enum AuthType {
   digestAuth(name: 'Digest Auth'),
   awsSigV4(name: 'AWS Signature');
 
-  const AuthType({required this.name, required});
+  const AuthType({required this.name});
   final String name;
 }
 
@@ -45,14 +45,14 @@ class AuthService {
       {required String apiKey,
       String location = 'header',
       String keyName = 'X-API-Key'}) {
-    final _sc = Get.put(RequestCreateController());
+    final controller = Get.put(RequestCreateController());
 
     switch (location) {
       case 'header':
-        _sc.dio.options.headers.addAll({keyName: apiKey});
+        controller.dio.options.headers.addAll({keyName: apiKey});
         return {keyName: apiKey};
       case 'query':
-        _sc.dio.options.queryParameters = {keyName: apiKey};
+        controller.dio.options.queryParameters = {keyName: apiKey};
         return {};
       case 'body':
         // If using body, handle in request method
@@ -122,13 +122,6 @@ class AuthService {
     final datetime = DateFormat('yyyyMMdd\'T\'HHmmss\'Z\'').format(timestamp);
     final date = DateFormat('yyyyMMdd').format(timestamp);
 
-    // Canonical request creation
-    final canonicalQueryString = queryParams?.entries
-            .map((e) =>
-                '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}')
-            .join('&') ??
-        '';
-
     // Implement full AWS Signature V4 algorithm here
     // This is a placeholder and needs complete implementation
     return {
@@ -145,17 +138,17 @@ class AuthService {
   }) async {
     // Prepare headers based on auth type
     final headers = <String, String>{};
-    final _sc = Get.put(RequestCreateController());
+    final controller = Get.put(RequestCreateController());
 
     switch (authConfig.type) {
       case AuthType.basicAuth:
-        _sc.dio.options.headers.addAll(getBasicAuthHeader(
-            _sc.authConfiguration.credentials['username'],
-            _sc.authConfiguration.credentials['password']));
+        controller.dio.options.headers.addAll(getBasicAuthHeader(
+            controller.authConfiguration.credentials['username'],
+            controller.authConfiguration.credentials['password']));
         break;
 
       case AuthType.bearerToken:
-        _sc.dio.options.headers
+        controller.dio.options.headers
             .addAll(getBearerTokenHeader(authConfig.credentials['token']));
         break;
 
