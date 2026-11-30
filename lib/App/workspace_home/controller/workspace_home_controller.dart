@@ -6,8 +6,8 @@ import 'package:swag_post/App/workspace_home/view/workspace_home_view.dart';
 
 class WorkspaceHomeController extends GetxController {
   RxList<Widget> swagPostTabs =
-      <Widget>[TabWidget(title: 'Overview', index: 0)].obs;
-  RxList<Widget> swagPostTabWiget = <Widget>[Overview()].obs;
+      <Widget>[const TabWidget(title: 'Overview', index: 0)].obs;
+  RxList<Widget> swagPostTabWiget = <Widget>[const Overview()].obs;
 
   addTab() {
     final newIndex = swagPostTabs.length + 1;

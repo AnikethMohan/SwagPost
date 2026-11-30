@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:swag_post/App/workspace_home/controller/workspace_home_controller.dart';
@@ -33,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       onPressed: () {
                         _sc.addTab();
                       },
-                      icon: Icon(
+                      icon: const Icon(
                         Icons.add,
                         color: Colors.white,
                       ))
@@ -58,17 +57,17 @@ class TabWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-      decoration: BoxDecoration(),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: const BoxDecoration(),
       width: 100,
       child: Row(
         children: [
-          Icon(Icons.remove_red_eye_sharp),
+          const Icon(Icons.remove_red_eye_sharp),
           Text(
             title,
-            style: TextStyle(color: Colors.white),
+            style: const TextStyle(color: Colors.white),
           ),
-          index != 0 ? Divider() : SizedBox()
+          index != 0 ? const Divider() : const SizedBox()
         ],
       ),
     );
