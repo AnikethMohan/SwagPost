@@ -1,16 +1,31 @@
-# swag_post
+# SwagPost
 
-A new Flutter project.
+A cross-platform API client built with **Flutter** paired with a lightweight **Go (Gin)** proxy server to forward HTTP requests and handle CORS for web clients.
+
+## Project Structure
+
+- `lib/` — Flutter application source (`GetX`, `Dio`, `flutter_code_editor`, `responsive_framework`)
+  - `lib/App/workspace_home/` — Workspace home views, bindings, and controller
+  - `lib/App/request/create/` — Request builder UI (authorization types, request/response panels)
+  - `lib/routes/` — Route definitions and navigation pages
+- `golang_server/` — Go (`gin-gonic/gin`) HTTP proxy server
+  - `main.go` — Starts the server on `localhost:8080` and exposes `POST /proxy`
+  - `swagPost/api_router.go` — CORS middleware and `ProxyHandler`
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+### 1. Run the Go Proxy Server
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+cd golang_server
+go run .
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+The proxy server listens on `http://localhost:8080` and accepts `POST /proxy` payloads with `url`, `method`, `headers`, and `body`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 2. Run the Flutter App
+
+```bash
+flutter pub get
+flutter run -d chrome
+```
