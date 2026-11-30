@@ -42,7 +42,7 @@ class RequestCreateController extends GetxController {
   TextEditingController apiMethodController =
       TextEditingController(text: 'GET');
   CodeController bodyController = CodeController();
-  var apiHeader;
+  dynamic apiHeader;
 
   ////[Api_Loading_Status]///////
   Rxn<RxStatus> apiLoadingStatus = Rxn<RxStatus>(RxStatus.empty());
@@ -78,12 +78,10 @@ class RequestCreateController extends GetxController {
     apiHeader = converListtoMap(headersEntries);
   }
 
-  bool get _validateApiField => apiUrlController.text.isEmpty;
-
   doNetworkCall() async {
     apiLoadingStatus.value = RxStatus.loading();
     try {
-      var url;
+      String url;
 
       if (!apiUrlController.text.contains('http')) {
         url = 'http://${apiUrlController.text}';
@@ -98,7 +96,7 @@ class RequestCreateController extends GetxController {
         await AuthService().authenticateRequest(authConfig: authConfiguration);
       }
       debugPrint('header${dio.options.headers}');
-      var data;
+      dynamic data;
       if (bodyController.text != '') {
         data = json.decode(bodyController.text.replaceAll('\n', '').trim());
       }
